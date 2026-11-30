@@ -1,0 +1,36 @@
+% !TEX program = xelatex
+% Justificantes de asistencia a una sesión del Pleno: una página por persona.
+% Después de la sesión: rellenar los datos y la lista \asistentes (separada por
+% punto y coma), compilar y firmar. Lo firma quien haya actuado como secretario/a.
+% Para un PDF por persona, separar las páginas (herramientas/separar-paginas.py).
+% Ver guia-de-uso.pdf. Datos de ejemplo inventados.
+\newcommand{\sesion}{la sesión ordinaria del Pleno del Consejo de Estudiantes de la Universidad de Zaragoza, celebrada el miércoles 10 de marzo de 2027 en la Sala de Grados de la Facultad de Ejemplo}
+\newcommand{\horainicio}{18:00}
+\newcommand{\horafin}{19:45}
+\newcommand{\asistentes}{Nombre Apellido Apellido; Otra Persona Ejemplo}
+%
+\documentclass[a4paper,11pt]{article}
+\usepackage{ceuz}
+\input{config}
+\borradorfalse % los justificantes no circulan como borrador
+\documento{Justificante de asistencia}{}
+\titulopdf{Justificante de asistencia al Pleno del CEUZ}
+\DeclareListParser{\dopuntoycoma}{;}
+
+\newcommand{\justificante}[1]{%
+\cabecera{Consejo de Estudiantes de la Universidad de Zaragoza}{Justificante de asistencia}
+\vspace{6pt}
+\secretaria, \cargosecretaria{} de la Universidad de Zaragoza,
+\acuerda[CERTIFICA]
+Que \textbf{#1} asistió a \sesion, desde las \horainicio{} hasta las \horafin{} horas.
+
+La asistencia a los órganos colegiados de representación justifica la falta a clase, sin que ello pueda penalizar al estudiantado, y da derecho a que se fije otra fecha para las pruebas de evaluación que coincidan con la sesión (art.~22.6 del Estatuto del Estudiantado Universitario, RD~855/2026, y art.~5.1.a del Reglamento de Normas de Evaluación del Aprendizaje de la Universidad de Zaragoza).
+
+Y para que conste a los efectos oportunos, firmo el presente justificante.
+{\renewcommand{\firmante}{\secretaria}\renewcommand{\cargofirmante}{\cargosecretaria}\firma}
+\newpage}
+
+\begin{document}
+\renewcommand*{\do}[1]{\justificante{#1}}
+\expandafter\dopuntoycoma\expandafter{\asistentes}
+\end{document}

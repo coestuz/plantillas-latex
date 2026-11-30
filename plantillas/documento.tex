@@ -1,0 +1,41 @@
+% !TEX program = xelatex
+% Documento general del Consejo: propuestas, comunicados, guías, informes que no
+% son de la Permanente. Si no se firma, sin \firma y sin código.
+% Ver guia-de-uso.pdf. Datos de ejemplo inventados.
+\documentclass[a4paper,11pt]{article}
+\usepackage{ceuz}
+\input{config}
+% \borradorfalse % versión definitiva
+\documento{Propuesta del CEUZ}{}
+\titulopdf{Propuesta del Consejo de Estudiantes sobre\ldots}
+
+\begin{document}
+
+\cabecera[Aprobada por la Comisión Permanente el 3 de febrero de 2027]{Propuesta del Consejo de Estudiantes}{Título del documento}
+
+Texto introductorio.
+
+\begin{recuadronota}
+\textbf{\color{CEUZAzul}Nota.} Explicaciones para quien lee: contexto, opciones, el porqué de una decisión.
+\end{recuadronota}
+
+\section{Primera sección}
+\begin{apartados}
+\item Primer apartado.
+\item Segundo apartado, con letras:
+  \begin{letras}
+  \item primera;
+  \item segunda.
+  \end{letras}
+\end{apartados}
+
+\begin{recuadroaviso}
+{\color{CEUZRojo}\bfseries Plazo.} Lo que no se puede pasar por alto.
+\end{recuadroaviso}
+
+\section{Segunda sección}
+Texto con un enlace a \href{https://ceuz.unizar.es}{ceuz.unizar.es}.
+
+\firma
+
+\end{document}

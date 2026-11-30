@@ -1,0 +1,51 @@
+% !TEX program = xelatex
+% Certificado de suplencia para el Pleno (art. 7.3 RCEUZ), rellenable: campos de
+% formulario de hyperref, sin JavaScript ni acciones de apertura. Se rellena con
+% cualquier lector y lo firma la secretaría del consejo de estudiantes de centro.
+% Ver guia-de-uso.pdf.
+\documentclass[a4paper,11pt]{article}
+\usepackage{ceuz}
+\input{config}
+\borradorfalse % es un modelo: se publica sin marca
+\documento{Certificado de suplencia}{}
+\titulopdf{Certificado de suplencia para el Pleno del Consejo de Estudiantes}
+\hypersetup{colorlinks=false, hidelinks}
+
+% \raya{anchura}: raya bajo un campo, sin ocupar espacio.
+\newcommand{\raya}[1]{\rlap{\raisebox{-2.2pt}{\rule{#1}{0.4pt}}}}
+% \campo[opciones]{nombre}{anchura}: campo de una línea sobre una raya, sin borde ni fondo.
+\newcommand{\campo}[3][]{\mbox{\raya{#3}\TextField[name=#2,width=#3,height=13pt,charsize=10.5pt,bordercolor={},backgroundcolor={},borderwidth=0,#1]{}}}
+\renewcommand{\LayoutTextField}[2]{#2}
+\renewcommand{\LayoutChoiceField}[2]{#2}
+\linespread{1.6}
+
+\begin{document}
+\begin{Form}
+
+{\linespread{1.08}\selectfont\cabecera{Consejo de Estudiantes de la Universidad de Zaragoza}{Certificado de suplencia}}
+\vspace{6pt}
+
+D./D.ª \campo{secretario}{9.2cm}, con DNI \campo{dni}{3cm},
+en calidad de secretario/a del consejo de estudiantes de centro de\\
+\mbox{\raya{\linewidth}\ChoiceMenu[name=centro,combo,width=\linewidth,height=13pt,charsize=10.5pt,bordercolor={},backgroundcolor={},borderwidth=0,default={(seleccione o escriba el centro)}]{}{(seleccione o escriba el centro),Centro Universitario de la Defensa,Escuela de Doctorado,Escuela de Ingeniería y Arquitectura,Escuela Politécnica Superior (Huesca),Escuela Universitaria de Enfermería (Huesca),Escuela Universitaria de Enfermería (Teruel),Escuela Universitaria Politécnica de La Almunia,Escuela Universitaria Politécnica (Teruel),Escuela Universitaria de Turismo,Facultad de Ciencias,Facultad de Ciencias de la Salud,Facultad de Ciencias de la Salud y del Deporte (Huesca),Facultad de Ciencias Humanas y de la Educación (Huesca),Facultad de Ciencias Sociales y del Trabajo,Facultad de Ciencias Sociales y Humanas (Teruel),Facultad de Derecho,Facultad de Economía y Empresa,Facultad de Educación,Facultad de Empresa y Gestión Pública (Huesca),Facultad de Filosofía y Letras,Facultad de Medicina,Facultad de Veterinaria}},
+
+\acuerda[CERTIFICO]
+
+Que D./D.ª \campo{suplente}{12.3cm}, miembro de este consejo de estudiantes de centro, ha sido designado/a para suplir a\\ D./D.ª \campo{titular}{10.5cm}, representante del centro en el Consejo de Estudiantes de la Universidad de Zaragoza, en la sesión del Pleno que se celebrará el \campo{fechapleno}{5.2cm}, con el conocimiento del miembro titular, conforme al artículo 7.3 del Reglamento del Consejo de Estudiantes.
+
+Y para que conste a los efectos oportunos, firmo el presente certificado en \campo{lugar}{4cm}, a \campo{fecha}{5cm}, o a fecha de la firma electrónica.
+
+\vspace{1.6cm}
+\begin{flushright}
+\begin{minipage}{8cm}\centering\linespread{1.2}\selectfont
+{\color{CEUZAzul50}\rule{8cm}{0.4pt}}\\
+Firma del secretario/a del consejo\\de estudiantes de centro
+\end{minipage}
+\end{flushright}
+
+\vfill
+{\fontsize{8.5}{10.5}\selectfont\linespread{1.15}\selectfont\color{CEUZAzul80}
+El certificado firmado se envía a \href{mailto:coestuz@unizar.es}{coestuz@unizar.es} antes del inicio de la sesión, en respuesta al correo de la convocatoria. La persona suplente tiene voz y voto y computa a efectos de quórum; debe pertenecer al mismo consejo de estudiantes de centro que el titular. No se admite la delegación de voto (art.~9.3 RCEUZ).\par}
+
+\end{Form}
+\end{document}

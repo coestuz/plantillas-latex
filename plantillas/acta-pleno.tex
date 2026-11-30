@@ -1,0 +1,60 @@
+% !TEX program = xelatex
+% Acta de una sesión del Pleno, con el formato de las actas del CEUZ desde 2024:
+% asistencia en una columna a la izquierda, agrupada por centro, y el desarrollo de
+% la sesión a la derecha. Hasta que el Pleno la aprueba es un borrador: se
+% distribuye con la marca BORRADOR y se firma sin ella una vez aprobada.
+% La firma la Secretaría («así lo firmo, doy fe»); si no puede, la Presidencia
+% (sin «doy fe»). Ver guia-de-uso.pdf. Datos de ejemplo inventados.
+\documentclass[a4paper,11pt]{article}
+\usepackage{ceuz}
+\input{config}
+% \borradorfalse % versión aprobada que se firma
+\renewcommand{\firmante}{\secretaria}
+\renewcommand{\cargofirmante}{\cargosecretaria}
+\documento{Acta del Pleno de 10 de marzo de 2027}{}
+\titulopdf{Acta del Pleno ordinario del CEUZ de 10 de marzo de 2027}
+\newcommand{\fechaaprobacion}{\comprobar{[fecha de la sesión que la aprueba]}}
+
+\begin{document}
+
+\cabecera[\ifborrador Borrador para su aprobación\else Aprobada por el Pleno el \fechaaprobacion\fi]{Acta}{Pleno ordinario de 10 de marzo de 2027}
+
+\begin{paracol}{2}
+\begin{asistencia}
+\grupo{Escuela de Ingeniería y Arquitectura}
+\asis{Nombre Apellido Apellido}
+\asis[Nombre del titular]{Nombre Apellido Apellido}
+\grupo{Facultad de Ciencias}
+\asis{Nombre Apellido Apellido}
+\grupo{Consejo de Gobierno}
+\asis{Nombre Apellido Apellido}
+\end{asistencia}
+
+\switchcolumn
+
+El 10 de marzo de 2027, iniciándose en segunda convocatoria (18:00~h) en la Sala de Grados de la Facultad de Ejemplo, tuvo lugar el Pleno ordinario del Consejo de Estudiantes de la Universidad de Zaragoza, convocado por Co\_2027\_002, con la asistencia de las personas que se relacionan y el siguiente desarrollo.
+
+\punto{Aprobación, si procede, del acta de la sesión anterior.}
+No existiendo comentarios ni enmiendas, se aprueba por asentimiento.
+
+\punto{Informe de la Comisión Permanente.}
+La Presidencia presenta el informe ICP\_2027\_001. \comprobar{Intervenciones, si las hubo.}
+
+\punto{Ratificación, si procede, del acuerdo ACP\_2027\_001.}
+Se ratifica con \comprobar{[n]} votos a favor, \comprobar{[n]} en contra y \comprobar{[n]} abstenciones.
+
+\punto{Ruegos y preguntas.}
+No hay ruegos ni preguntas.
+
+Sin más asuntos que tratar, se cierra la sesión a las 19:45 horas del día 10 de marzo de 2027.
+
+Y para que surta los efectos oportunos, así lo firmo, doy fe, \fechafirma.
+\end{paracol}
+
+\firma[]
+
+% Anexos (resoluciones, posicionamientos aprobados...): cada uno en página nueva.
+% \clearpage
+% \cabecera{Anexo I del acta del Pleno de 10 de marzo de 2027}{Título del anexo}
+
+\end{document}

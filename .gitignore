@@ -1,0 +1,20 @@
+# Auxiliares de LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+
+# Los .zip para Overleaf van en los Releases, no en el repositorio
+dist/
+
+# Myriad Pro es de pago: cada cual pone sus archivos en fuentes/ y no se suben
+fuentes/
+*.otf
+*.ttf
+
+# Python
+__pycache__/

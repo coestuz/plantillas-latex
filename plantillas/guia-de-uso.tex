@@ -1,0 +1,228 @@
+% !TEX program = xelatex
+% Guía de los documentos del Consejo de Estudiantes de la Universidad de Zaragoza.
+% Las secciones 1 a 6 valen se haga el documento como se haga (Word, Google Docs,
+% LaTeX); la 7 es sólo para quien use las plantillas LaTeX de esta carpeta.
+% Está hecha con ceuz.sty, así que la propia guía es una muestra de lo que describe.
+% Debe ser estática: nada de datos que cambien con cada documento (últimos números,
+% nombres de personas).
+\documentclass[a4paper,11pt]{article}
+\usepackage{ceuz}
+\usepackage{booktabs,array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\input{config}
+\borradorfalse
+\documento{Guía de los documentos del CEUZ}{}
+\titulopdf{Guía de los documentos del Consejo de Estudiantes de la Universidad de Zaragoza}
+\hypersetup{pdfauthor={Comisión Permanente del Consejo de Estudiantes de la Universidad de Zaragoza}}
+
+\newcommand{\archivo}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\cod}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\orden}[1]{\texttt{\textbackslash\detokenize{#1}}}
+
+\begin{document}
+\sloppy
+
+\cabecera[Versión 1 · noviembre de 2026]{Consejo de Estudiantes de la Universidad de Zaragoza}{Guía de los documentos del Consejo}
+
+\begin{recuadronota}
+\textbf{\color{CEUZAzul}Qué es esta guía.} Lo básico para preparar los documentos del Consejo (convocatorias, actas, informes, acuerdos, certificados): qué tipos hay y quién los firma, cómo se numeran y se nombran, qué aspecto tienen, qué hay que revisar antes de firmar y publicar, y qué hacer cuando cambia la Comisión Permanente.
+
+Las secciones 1 a 6 valen para cualquier programa (Word, Google Docs, LaTeX). La sección 7 explica cómo se hace con las plantillas LaTeX que acompañan a esta guía; no hace falta saber LaTeX para seguir el resto.
+\end{recuadronota}
+
+% =====================================================================
+\section{1. Tipos de documento y quién los firma}
+
+\begin{center}\small
+\begin{tabular}{@{}L{0.3\linewidth}L{0.17\linewidth}L{0.45\linewidth}@{}}
+\toprule
+\textbf{Documento} & \textbf{Código} & \textbf{Lo firma}\\
+\midrule
+Convocatoria de Pleno & \cod{Co_AAAA_NNN} & La Presidencia (art.~5.1 RCEUZ)\\
+Informe de la Comisión Permanente al Pleno & \cod{ICP_AAAA_NNN} & La Presidencia\\
+Acuerdo de la Comisión Permanente & \cod{ACP_AAAA_NNN} & La Presidencia\\
+Acta de Pleno & --- & La Secretaría; si no puede, la Presidencia\\
+Certificado de suplencia & --- & La secretaría del consejo de estudiantes del centro\\
+Justificante de asistencia & --- & Quien actuó como secretario o secretaria en la sesión\\
+Documentos generales (propuestas, comunicados, guías) & --- & Si se firman, la Presidencia\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\section{2. Numeración y nombres de archivo}
+
+\subsection{Códigos}
+\begin{itemize}
+\item Los documentos que se firman y se citan en otros (convocatorias, informes y acuerdos de la Permanente) llevan un código \cod{TIPO_AAAA_NNN}, por ejemplo \cod{Co_2027_003}.
+\item \textbf{AAAA} es el año natural de la firma, no el curso. \textbf{NNN} es correlativo dentro de cada tipo y vuelve a 001 cada 1 de enero.
+\item El número se asigna al firmar, no al empezar el borrador: un borrador que no llega a firmarse no consume número.
+\item Para saber qué número toca, se mira el último documento de ese tipo firmado en el año, en la carpeta de documentos firmados del Consejo o en \archivo{ceuz.unizar.es/actas}.
+\item El código va en el encabezado del documento («CONVOCATORIA Co\_2027\_003») y en el pie de cada página.
+\item Las actas no llevan código: se identifican por el órgano y la fecha de la sesión. Tampoco lo llevan los certificados de suplencia ni los justificantes.
+\end{itemize}
+
+\subsection{Nombres de archivo}
+\begin{itemize}
+\item \textbf{PDF firmado:} el código, \archivo{Co_2027_003.pdf}; las actas, \archivo{acta-pleno-AAAAMMDD.pdf}. En la web (\archivo{ceuz.unizar.es/actas}) se mantienen los nombres que ya usa la página.
+\item \textbf{Archivos de trabajo:} descriptivos, en minúsculas y con guiones, sin espacios ni tildes: \archivo{convocatoria-pleno-ordinario.docx}, \archivo{acta-pleno-20270310.tex}.
+\item \textbf{En el Moodle}, para que se entienda desde fuera, la documentación de cada Pleno se nombra por puntos del orden del día: «Punto 2 - Borrador del acta de la sesión anterior.pdf», «Punto 4 - Acuerdo sobre … (ACP\_AAAA\_NNN).pdf». La convocatoria, «Convocatoria del Pleno … (Co\_AAAA\_NNN).pdf».
+\end{itemize}
+
+% =====================================================================
+\section{3. Aspecto de los documentos}
+
+\subsection{Página}
+Se sigue la página «oficio» del Manual de identidad corporativa de la Universidad de Zaragoza (pág.~82), con los archivos oficiales de \archivo{gic.unizar.es}, sin modificarlos:
+\begin{itemize}
+\item logotipo del Consejo de 60~mm de ancho, a 25~mm del borde superior y 10~mm del izquierdo;
+\item marca de agua de la Universidad en la esquina inferior derecha;
+\item dirección del Consejo (Casa del Estudiante) a 15~mm de los bordes, en el margen inferior izquierdo;
+\item elemento «unizar.es» a 12~mm del borde derecho y 15~mm del inferior;
+\item en el pie, el tipo de documento (y su código) y el número de página.
+\end{itemize}
+
+\subsection{Color y tipografía}
+Azul corporativo Pantone~653 (\texttt{\#223D71}) para títulos, secciones y enlaces; sus tramas oficiales del 80\,\% (\texttt{\#4E648D}) para los antetítulos y del 50\,\% (\texttt{\#909EB8}) para los filetes. El texto, en negro. El rojo, sólo para avisos que no se pueden pasar por alto. Tipografía Myriad Pro, la del Manual; si no se tiene, Source Sans~3 o, en Word, Calibri.
+
+\subsection{Encabezado}
+Antetítulo en mayúsculas con el tipo de documento y, si lo tiene, el código; título; si hace falta, una línea con la fecha o el estado; y un filete azul. Las secciones van sin numerar, salvo los textos normativos, que se organizan en capítulos y artículos.
+
+\begin{recuadronota}
+\cabecera[Borrador para su aprobación]{Acta}{Pleno ordinario de 10 de marzo de 2027}
+\end{recuadronota}
+
+\subsection{Marca BORRADOR}
+Mientras un documento no es definitivo lleva la palabra BORRADOR \textbf{encima} del texto (nunca de fondo), en diagonal y semitransparente, para que todo se lea. Se quita sólo en la versión que se firma o se publica. Un acta circula como borrador hasta que el Pleno la aprueba. Lo que falta por confirmar se marca en amarillo mientras es borrador.
+
+\subsection{Firma}
+\begin{itemize}
+\item Fórmula: «En Zaragoza, a fecha de la firma electrónica.» Las actas que firma la Secretaría terminan con «así lo firmo, doy fe»; si firma la Presidencia, sin «doy fe».
+\item Bloque de firma a la derecha: cargo, hueco para la firma digital y nombre en negrita.
+\item Cada persona firma con su propio certificado electrónico (AutoFirma o Acrobat); no se presta.
+\end{itemize}
+
+\subsection{Estilo del texto}
+\begin{itemize}
+\item Comillas latinas «…»; dentro de otras, “…”.
+\item Fechas en texto («3 de diciembre de 2026»), horas en 24~h («17:40»), dinero con espacio («150~€»).
+\item Normativa: «art.~7.3 RCEUZ» (Reglamento del Consejo de Estudiantes); otras normas, con su nombre la primera vez.
+\item Actas: las personas que intervienen, con D./Dña. y nombre y primer apellido; la asistencia, con nombre y apellidos sin tratamiento, agrupada por centro y con las suplencias («suplente de…»).
+\item Lenguaje inclusivo sin recursos que dificulten la lectura (ni @, ni x, ni barras): «el estudiantado», «la representación estudiantil», «la Presidencia», «quienes asistan». Los cargos de una persona concreta, con el género que use («El Presidente», «La Secretaria»); si no se sabe, el del órgano («Presidencia del Consejo de Estudiantes»).
+\end{itemize}
+
+% =====================================================================
+\section{4. Antes de firmar}
+\begin{apartados}
+\item Quitar la marca BORRADOR y resolver todo lo que estaba en amarillo.
+\item Asignar el código, si lo lleva (sección~2).
+\item Revisar el PDF entero: que no quede la marca, texto en amarillo ni huecos «[…]».
+\item Exportar a PDF sin acciones automáticas: AutoFirma y Acrobat rechazan los PDF que hacen algo al abrirse (como ajustar la vista) o que llevan JavaScript. Word y Google Docs no las añaden; las plantillas LaTeX tampoco. Los enlaces normales no dan problemas.
+\item Firmar.
+\end{apartados}
+
+% =====================================================================
+\section{5. Publicar}
+\begin{itemize}
+\item \textbf{Convocatoria:} por correo a los miembros del Pleno y en el Moodle del Consejo.
+\item \textbf{Documentación del Pleno} (borrador del acta anterior, informe, acuerdos que se ratifican): en la carpeta de la sesión del Moodle, con toda la antelación posible y siempre antes del Pleno.
+\item \textbf{Actas aprobadas, informes y acuerdos firmados:} en \archivo{ceuz.unizar.es/actas}.
+\item \textbf{Acuerdos con efectos fuera del Consejo} (por ejemplo, la convocatoria de un paro académico): en el e-TOUZ, a través de Secretaría General.
+\item Nunca se sube un borrador como si fuera definitivo.
+\end{itemize}
+
+\begin{recuadroaviso}
+{\color{CEUZRojo}\bfseries Datos personales.} Lo que se publica no lleva datos innecesarios (DNI, teléfonos, respuestas de encuestas). Los correos institucionales de quienes ejercen la representación sí pueden publicarse. Que un PDF firmado lleve en su certificado los datos de quien firma es normal.
+\end{recuadroaviso}
+
+% =====================================================================
+\section{6. Cambio de Comisión Permanente}
+
+Cuando el Pleno elige una nueva Comisión Permanente, la saliente sigue en funciones hasta el traspaso. Conviene hacerlo en las dos semanas siguientes al Pleno, en una reunión entre ambas, repasando esta lista. Quien sale no conserva accesos a las cuentas del Consejo.
+
+\subsection{Documentos y comunicaciones}
+\begin{itemize}
+\item Acta de la sesión con la composición de la nueva Permanente y el reparto de puestos (art.~17.4 RCEUZ) como anexo.
+\item Comunicar la nueva composición al Vicerrectorado de Estudiantes y Empleo y a Secretaría General, y las personas elegidas para otros órganos (Mesa de Representación y Consulta del Estudiantado, Comisión de Convivencia) a quien corresponda.
+\item Comunicar los cambios a CREUP, a los Consejos de Estudiantes del G9 y, si cambia la representación, al CEUNE.
+\end{itemize}
+
+\subsection{Cuentas y accesos}
+\begin{itemize}
+\item \textbf{Correo \archivo{coestuz@unizar.es}.} Es una cuenta institucional con una persona titular. El cambio de titularidad se pide a Secretaría General por el Registro Telemático (Regtel, en \archivo{sede.unizar.es}, solicitud genérica), adjuntando el acta o la resolución con la composición de la Permanente. Hecho el cambio, se cambian la contraseña y los datos de recuperación (teléfono y correo alternativo).
+\item \textbf{Cuentas que dependen del correo.} La cuenta de GitHub del Consejo se abre iniciando sesión con Google con \archivo{coestuz@unizar.es}, igual que el Drive y los formularios del Consejo: pasan a la nueva Permanente con el correo. Hay que revisar que no queden sesiones abiertas en dispositivos de quien sale.
+\item \textbf{Contraseñas.} Cambiar la de cada cuenta compartida cuando entra la nueva Permanente y guardarlas en un gestor de contraseñas compartido, nunca en el chat del grupo ni en documentos.
+\item \textbf{Web \archivo{ceuz.unizar.es}.} Dar de alta como editoras a las personas que la vayan a mantener y de baja a las salientes. Actualizar la página de la Comisión Permanente y la del Pleno.
+\item \textbf{Moodle/ADD (curso del Consejo).} Poner a la nueva Permanente como profesorado del curso (para que pueda editar) y quitar ese rol a quien sale; si sigue en el Pleno, pasa a estudiante. Actualizar las fichas de la Permanente y comprobar que estén matriculados todos los miembros del Pleno.
+\item \textbf{Archivos en cuentas personales.} Pasar a la cuenta del Consejo los documentos de trabajo que estén en cuentas personales antes de que se vaya quien los creó.
+\item \textbf{Grupos de mensajería} (Permanente, representación estudiantil). Hacer administradoras a personas de la nueva Permanente y salir de los grupos de trabajo de la Permanente.
+\end{itemize}
+
+\subsection{Despacho y Tesorería}
+\begin{itemize}
+\item Despacho en la Casa del Estudiante: devolver y reasignar las tarjetas de acceso.
+\item Tesorería: traspasar el estado del presupuesto del Consejo y los gastos pendientes de justificar.
+\end{itemize}
+
+\begin{recuadronota}
+\textbf{\color{CEUZAzul}Completar esta lista.} Si en un traspaso aparece algo que no está aquí (una cuenta, una llave, un trámite), se añade a esta sección para la siguiente vez.
+\end{recuadronota}
+
+% =====================================================================
+\section{7. Si se hace con las plantillas LaTeX}
+
+Las plantillas aplican automáticamente todo lo anterior (página, colores, encabezado, marca BORRADOR, firma, PDF sin acciones). Están en el repositorio \archivo{plantillas-latex} de la cuenta de GitHub del Consejo.
+
+\subsection{Qué hay en la carpeta}
+\begin{center}\small
+\begin{tabular}{@{}L{0.33\linewidth}L{0.6\linewidth}@{}}
+\toprule
+\textbf{Archivo} & \textbf{Para qué}\\
+\midrule
+\archivo{ceuz.sty} & Estilo común. No se toca al redactar.\\
+\archivo{config.tex} & Quién firma y la marca BORRADOR. Lo único que se cambia al cambiar la Permanente.\\
+\archivo{convocatoria.tex} & Convocatoria de Pleno.\\
+\archivo{acta-pleno.tex} & Acta de Pleno, con la asistencia en columna.\\
+\archivo{informe-permanente.tex} & Informe de la Comisión Permanente.\\
+\archivo{acuerdo-permanente.tex} & Acuerdo de la Comisión Permanente.\\
+\archivo{documento.tex} & Documento general.\\
+\archivo{certificado-suplencia.tex} & Certificado de suplencia rellenable.\\
+\archivo{justificante-asistencia.tex} & Justificantes de asistencia, uno por página.\\
+\archivo{img/}, \archivo{fuentes/} & Imágenes oficiales y Myriad Pro (ésta no va en el repositorio).\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Compilar}
+Con XeLaTeX: la primera línea de cada archivo lo indica (\verb|% !TEX program = xelatex|). En local, \verb|latexmk convocatoria.tex|; en Overleaf, eligiendo XeLaTeX en el menú \textit{Compiler}. Si la carpeta \archivo{fuentes/} tiene Myriad Pro (\archivo{MyriadPro-Regular.otf}, \archivo{-Bold}, \archivo{-It} y \archivo{-BoldIt}), se usa; si no, Source Sans~3. Myriad Pro es de pago: no se sube al repositorio ni a un proyecto público.
+
+\subsection{Órdenes de la plantilla}
+\begin{center}\small
+\begin{tabular}{@{}L{0.42\linewidth}L{0.51\linewidth}@{}}
+\toprule
+\textbf{Orden} & \textbf{Qué hace}\\
+\midrule
+\verb|\documento{Convocatoria}{Co_2027_003}| & Tipo y código del documento: salen en el pie; el código, también con \orden{codigo}.\\
+\verb|\cabecera[estado]{Antetítulo}{Título}| & Encabezado (sección~3).\\
+\orden{borradortrue} / \orden{borradorfalse} & Pone o quita la marca BORRADOR. Por defecto, en \archivo{config.tex}; la versión que se firma lleva \orden{borradorfalse} en el propio documento.\\
+\verb|\comprobar{texto}| & Texto por confirmar: en amarillo con BORRADOR; sin ella, sale normal pero la compilación avisa de cuántos quedan.\\
+\orden{firma} & Lugar y fecha, cargo y nombre (de \archivo{config.tex}).\\
+\verb|\firmante|, \verb|\cargofirmante|, \verb|\secretaria|, \verb|\cargosecretaria| & Quién firma, en \archivo{config.tex}.\\
+\verb|\acuerda|, \verb|\acuerda[CERTIFICO]| & «ACUERDA:» u otra fórmula, centrada.\\
+\texttt{apartados}, \texttt{letras}, \texttt{ordinales} & Listas 1., 2. / a), b) / 1.º, 2.º\\
+\orden{capitulo}, \orden{articulo} & Textos normativos.\\
+\texttt{recuadronota}, \texttt{recuadroaviso} & Recuadros azul (explicaciones) y rojo (avisos).\\
+\texttt{asistencia}, \orden{grupo},\newline \verb|\asis[titular]{nombre}|, \orden{punto} & Columna de asistentes y puntos del orden del día del acta.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Antes de firmar}
+Además de lo de la sección~4:
+\begin{itemize}
+\item compilar sin avisos de \orden{comprobar};
+\item pasar al PDF \archivo{herramientas/comprobar-pdf.py}, que confirma que se puede firmar: \verb|python comprobar-pdf.py documento.pdf|;
+\item para separar los justificantes en un PDF por persona, \archivo{herramientas/separar-paginas.py}.
+\end{itemize}
+
+\end{document}

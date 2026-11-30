@@ -1,0 +1,44 @@
+% !TEX program = xelatex
+% Convocatoria de una sesión del Pleno (Co_AAAA_NNN). La firma la Presidencia
+% (art. 5.1 RCEUZ). Ver guia-de-uso.pdf. Datos de ejemplo inventados.
+\documentclass[a4paper,11pt]{article}
+\usepackage{ceuz}
+\input{config}
+% \borradorfalse % versión que se firma
+\documento{Convocatoria}{Co_2026_009}
+\titulopdf{Convocatoria del Pleno ordinario del CEUZ}
+
+% Datos de la sesión
+\newcommand{\fechasesion}{miércoles 10 de marzo de 2027}
+\newcommand{\lugarsesion}{la \textbf{Sala de Grados de la Facultad de Ejemplo} (calle Ejemplo, 1; planta baja)}
+
+\begin{document}
+
+\cabecera{Convocatoria \codigo}{Pleno ordinario}
+
+En ejercicio de la competencia que le atribuye el artículo 5.1 del Reglamento del Consejo de Estudiantes de la Universidad de Zaragoza (RCEUZ), esta Presidencia convoca sesión ordinaria del Pleno, que tendrá lugar el \textbf{\fechasesion}, en \lugarsesion, en \textbf{primera convocatoria a las 17:30} y en \textbf{segunda convocatoria a las 18:00} (art.~7.2 RCEUZ).
+
+\section{Orden del día}
+\begin{apartados}
+\item Aprobación, si procede, del acta de la sesión anterior.
+\item Informe de la Comisión Permanente (ICP\_2027\_001).
+\item Ratificación, si procede, del acuerdo de la Comisión Permanente ACP\_2027\_001, \comprobar{sobre\ldots}
+\item Ruegos y preguntas.
+\end{apartados}
+
+\section{Documentación}
+Conforme al artículo 6.2 del RCEUZ, la documentación se pondrá a disposición de los miembros del Pleno, con toda la antelación posible, en el \href{https://moodle.unizar.es/add/course/view.php?id=162545}{curso del Consejo en el Moodle/ADD}:
+\begin{itemize}
+\item Borrador del acta de la sesión anterior.
+\item Informe de la Comisión Permanente ICP\_2027\_001.
+\item Acuerdo de la Comisión Permanente ACP\_2027\_001.
+\end{itemize}
+
+\section{Recordatorios}
+\textbf{Suplencias.} Si un miembro no puede asistir, su consejo de estudiantes de centro podrá designar como suplente a otro de sus miembros, con voz y voto y a efectos de quórum, enviando el certificado de suplencia en respuesta al correo de esta convocatoria antes del inicio de la sesión (art.~7.3 RCEUZ). No se admite la delegación de voto (art.~9.3 RCEUZ).
+
+\textbf{Inclusión de puntos.} Cualquier miembro del Pleno puede solicitar a la Comisión Permanente que incluya un asunto en el orden del día. La solicitud deberá incluirse si la avalan al menos cinco miembros y se comunica a \href{mailto:coestuz@unizar.es}{coestuz@unizar.es} con un mínimo de 24 horas de antelación (art.~6.3 RCEUZ).
+
+\firma
+
+\end{document}

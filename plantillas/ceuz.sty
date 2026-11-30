@@ -1,0 +1,251 @@
+% ceuz.sty
+% Estilo común de los documentos del Consejo de Estudiantes de la Universidad de
+% Zaragoza (CEUZ): convocatorias, actas, informes, acuerdos, certificados y
+% documentos generales. Lo usan todas las plantillas de esta carpeta; la guía de
+% uso (guia-de-uso.pdf) explica cada elemento.
+%
+% No se toca al redactar un documento: los datos de cada uno van en su .tex y
+% los datos fijos del curso (firmante, marca BORRADOR) en config.tex.
+%
+% Identidad: Manual de identidad corporativa de la Universidad de Zaragoza
+% (Consejo de Gobierno, 6/7/2010; manual-completo-1474.pdf, oficio de la p. 82)
+% y sus recursos oficiales (gic.unizar.es):
+%   img/logo-ceuz.pdf   logotipo oficial del Consejo (vectorial, de img/logo-ceuz.svg):
+%                       60 mm de ancho, a 10 mm del borde izquierdo y 25 mm del superior.
+%   img/sello-agua.png  marca de agua oficial (trama del 12 %), 155 mm en la esquina
+%                       inferior derecha.
+%   img/unizar-es.pdf   elemento complementario unizar.es (de img/unizar-es.svg):
+%                       30 mm de ancho, a 12 mm del borde derecho y 15 mm del inferior.
+%   Dirección en el margen inferior izquierdo, a 15 mm de los bordes.
+% Colores: Pantone 653 (#223D71) y sus tramas oficiales del 80 % y del 50 %.
+% Fuente: Myriad Pro (fuentes/MyriadPro-*.otf, no van en el repositorio); si
+% falta, Source Sans 3 (paquete sourcesans, libre).
+% Motor: XeLaTeX o LuaLaTeX (primera línea de cada .tex: % !TEX program = xelatex).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ceuz}[2026/11/30 Documentos del Consejo de Estudiantes de la Universidad de Zaragoza]
+
+% ---------------------------------------------------------------- Básico
+\RequirePackage{iftex}
+\RequireTUTeX % XeLaTeX o LuaLaTeX: con pdfLaTeX se para con un error claro
+\RequirePackage{fontspec}
+\RequirePackage[spanish,es-noshorthands,es-noindentfirst]{babel}
+\RequirePackage{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{eso-pic}
+\RequirePackage{tikz}
+\RequirePackage{fancyhdr}
+\RequirePackage{enumitem}
+\RequirePackage{titlesec}
+\RequirePackage{needspace}
+\RequirePackage{etoolbox}
+\RequirePackage{soul}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{microtype}
+
+% ---------------------------------------------------------------- Fuente
+\newif\ifmyriad
+\IfFileExists{fuentes/MyriadPro-Regular.otf}{\myriadtrue}{\myriadfalse}
+\ifmyriad
+  \IfFileExists{fuentes/MyriadPro-It.otf}{%
+    \setmainfont{MyriadPro}[Path=fuentes/, Extension=.otf,
+      UprightFont=*-Regular, BoldFont=*-Bold, ItalicFont=*-It, BoldItalicFont=*-BoldIt]%
+  }{% sin la cursiva: se inclina la redonda
+    \setmainfont{MyriadPro}[Path=fuentes/, Extension=.otf,
+      UprightFont=*-Regular, BoldFont=*-Bold, ItalicFont=*-Regular,
+      ItalicFeatures={FakeSlant=0.2}, BoldItalicFont=*-Bold,
+      BoldItalicFeatures={FakeSlant=0.2}]%
+  }
+  \newcommand{\fuenteusada}{Myriad Pro}
+\else
+  \IfFileExists{sourcesans.sty}{%
+    \RequirePackage[default]{sourcesans}%
+    \newcommand{\fuenteusada}{Source Sans 3}%
+  }{%
+    \PackageWarningNoLine{ceuz}{No están Myriad Pro (fuentes/) ni el paquete\MessageBreak
+      sourcesans: se usa la fuente por defecto}%
+    \newcommand{\fuenteusada}{la fuente por defecto}%
+  }
+\fi
+
+% ---------------------------------------------------------------- Página
+% A4, 2,54 cm a los lados. Arriba: logotipo (25 a 43 mm) y su área de respeto.
+% Abajo: la línea base del pie queda a 15 mm del borde (bottom - footskip).
+\RequirePackage[a4paper, top=4.9cm, bottom=3.0cm, left=2.54cm, right=2.54cm, footskip=1.5cm]{geometry}
+
+% ---------------------------------------------------------------- Colores
+\definecolor{CEUZAzul}{HTML}{223D71}   % Pantone 653, 100 %: títulos, secciones, enlaces
+\definecolor{CEUZAzul80}{HTML}{4E648D} % trama del 80 %: antetítulos
+\definecolor{CEUZAzul50}{HTML}{909EB8} % trama del 50 %: filetes y separadores
+\definecolor{CEUZRojo}{HTML}{C0392B}   % sólo avisos (recuadroaviso); nunca texto corrido
+
+% ---------------------------------------------------------------- Datos del documento
+% \documento{Tipo}{Código}: p. ej. \documento{Convocatoria}{Co_2026_001}.
+%   Pone «Tipo Código» en el pie y deja el código en \codigo. Sin código: \documento{Acta del Pleno}{}.
+%   El código se escribe tal cual, con guiones bajos (no hace falta \_).
+\newcommand{\codigo}{}
+\newcommand{\piedepagina}{}
+\newcommand{\documento}[2]{%
+  \renewcommand{\codigo}{\detokenize{#2}}%
+  \ifblank{#2}{\renewcommand{\piedepagina}{#1}}{\renewcommand{\piedepagina}{#1 \codigo}}}
+
+% Firmante (se fija en config.tex; un documento concreto puede cambiarlo).
+\newcommand{\firmante}{Nombre Apellidos}
+\newcommand{\cargofirmante}{Presidencia del Consejo de Estudiantes\\de la Universidad de Zaragoza}
+
+% ---------------------------------------------------------------- Fondo y pie
+\AddToShipoutPictureBG{%
+  \AtPageUpperLeft{\hspace*{10mm}\raisebox{\dimexpr-25mm-\height\relax}{\includegraphics[width=60mm]{img/logo-ceuz.pdf}}}%
+  \AtPageLowerLeft{\hspace*{\dimexpr\paperwidth-155mm\relax}\includegraphics[width=155mm]{img/sello-agua.png}}%
+}
+\newcommand{\direccion}{Casa del Estudiante\\C. de la Corona de Aragón, 42 / 50009 ZARAGOZA\\ceuz.unizar.es}
+\newcommand{\piedireccion}{%
+  \begin{minipage}[b]{7cm}\raggedright\fontsize{7.5}{9}\selectfont\color{black}\direccion\end{minipage}}
+\newcommand{\pielogo}{\includegraphics[width=30mm]{img/unizar-es.pdf}}
+\newcommand{\piepagina}{\hspace*{-3mm}% compensa el desplazamiento de los márgenes del pie
+  {\fontsize{9}{11}\selectfont\color{black}\piedepagina\quad\thepage\ \textcolor{CEUZAzul50}{|}\ Página}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfootoffset[L]{\dimexpr2.54cm-15mm\relax}
+\fancyfootoffset[R]{\dimexpr2.54cm-12mm\relax}
+\fancyfoot[L]{\piedireccion}
+\fancyfoot[C]{\piepagina}
+\fancyfoot[R]{\pielogo}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[L]{\piedireccion}\fancyfoot[C]{\piepagina}\fancyfoot[R]{\pielogo}}
+
+% ---------------------------------------------------------------- Marca BORRADOR y \comprobar
+% \borradortrue (en config.tex o en el documento): marca BORRADOR por ENCIMA del
+% texto, semitransparente, y \comprobar{...} resaltado en amarillo.
+% \borradorfalse: sin marca; si queda algún \comprobar, sale sin resaltar pero
+% avisa en el log y al final de la compilación (no se firma con avisos).
+\newif\ifborrador
+\borradortrue
+\AddToShipoutPictureFG{%
+  \ifborrador
+    % Sobre la diagonal de la página A4 (54,7°), escalada para que quepa entera.
+    \AtPageCenter{\makebox(0,0){\tikz\node[rotate=54.7, opacity=0.10, text=black, inner sep=0pt]{%
+      \resizebox{720bp}{!}{BORRADOR}};}}%
+  \fi}
+\sethlcolor{yellow!60}
+\newcounter{comprobar}
+\newcommand{\comprobar}[1]{%
+  \ifborrador\hl{#1}\else
+    \stepcounter{comprobar}#1%
+    \PackageWarning{ceuz}{Queda un \string\comprobar\space en la versión sin BORRADOR}%
+  \fi}
+\AtEndDocument{\ifnum\value{comprobar}>0
+  \PackageWarningNoLine{ceuz}{Quedan \arabic{comprobar} \string\comprobar\space sin resolver:\MessageBreak
+    revísalos antes de firmar}\fi}
+
+% ---------------------------------------------------------------- Cabecera
+% \cabecera{ANTETÍTULO}{Título}            p. ej. \cabecera{Convocatoria \codigo}{Pleno ordinario}
+% \cabecera[Fecha o estado]{ANTETÍTULO}{Título}
+\newcommand{\cabecera}[3][]{%
+  \par{\setlength{\parskip}{0pt}\noindent
+  {\fontsize{10.5}{13}\selectfont\color{CEUZAzul80}\MakeUppercase{#2}\par}%
+  \vspace{4pt}\noindent{\color{CEUZAzul}\fontsize{17}{21}\selectfont\bfseries #3\par}%
+  \ifblank{#1}{}{\vspace{3pt}\noindent{\fontsize{10.5}{13}\selectfont #1\par}}%
+  \vspace{4pt}\noindent{\color{CEUZAzul50}\rule{\linewidth}{0.6pt}}\par}}
+
+% ---------------------------------------------------------------- Texto
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.08}
+\setlist{itemsep=3pt, topsep=3pt, parsep=0pt}
+\setlist[itemize]{leftmargin=1.3em}
+% apartados: 1., 2., 3.   letras: a), b), c)   ordinales: 1.º, 2.º, 3.º
+\newlist{apartados}{enumerate}{1}
+\setlist[apartados]{label=\arabic*., leftmargin=1.6em, labelsep=0.5em, align=left}
+\newlist{letras}{enumerate}{1}
+\setlist[letras]{label=\alph*), leftmargin=1.7em, labelsep=0.45em, topsep=3pt}
+\newlist{ordinales}{enumerate}{1}
+\setlist[ordinales]{label=\arabic*.º, leftmargin=2.1em, labelsep=0.45em, topsep=2pt}
+
+% Secciones sin numerar; en textos normativos, \capitulo y \articulo.
+\titleformat{\section}{\color{CEUZAzul}\fontsize{14.5}{17.5}\selectfont}{}{0pt}{}
+\titlespacing*{\section}{0pt}{12pt}{4pt}
+\titleformat{\subsection}{\color{CEUZAzul}\bfseries\fontsize{12.5}{15}\selectfont}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+\setcounter{secnumdepth}{0}
+\newcommand{\capitulo}[2]{\section{CAPÍTULO #1: #2}}
+\newcommand{\articulo}[2]{\subsection{Art.~#1. #2}}
+
+% Fórmula de los acuerdos: «... la Comisión Permanente \acuerda» -> ACUERDA: centrado.
+\newcommand{\acuerda}[1][ACUERDA]{\par\begin{center}{\color{CEUZAzul}\bfseries #1:}\end{center}}
+
+% ---------------------------------------------------------------- Recuadros
+% recuadronota (azul): explicaciones para quien lee.
+% recuadroaviso (rojo): lo que no se puede pasar por alto (plazos, requisitos).
+\newtcolorbox{recuadronota}{enhanced, breakable, colback=CEUZAzul!4, colframe=CEUZAzul50,
+  boxrule=0.4pt, arc=1.5mm, left=2.5mm, right=2.5mm, top=1.5mm, bottom=1.5mm,
+  fontupper=\small, before upper={\setlength{\parskip}{4pt}}, before skip=6pt, after skip=8pt}
+\newtcolorbox{recuadroaviso}{enhanced, breakable, colback=CEUZRojo!6, colframe=CEUZRojo,
+  boxrule=0.8pt, arc=1.5mm, left=3mm, right=3mm, top=2mm, bottom=2mm,
+  before upper={\setlength{\parskip}{4pt}}, before skip=8pt, after skip=10pt}
+
+% ---------------------------------------------------------------- Firma
+% \firma: «En Zaragoza, a fecha de la firma electrónica.» a la izquierda y, a la
+% derecha, cargo y nombre del firmante, con hueco encima para la firma digital.
+% \firma[Otro lugar y fecha.]
+\newcommand{\fechafirma}{a fecha de la firma electrónica}
+\newlength{\huecofirma}
+\setlength{\huecofirma}{1.6cm}
+\newcommand{\firma}[1][En Zaragoza, \fechafirma.]{%
+  \par\Needspace{6\baselineskip}\vspace{8pt}%
+  \noindent\begin{minipage}[t]{0.45\linewidth}#1\end{minipage}\hfill
+  \begin{minipage}[t]{0.5\linewidth}\raggedleft
+    \cargofirmante\par\vspace{\huecofirma}%
+    {\bfseries\firmante}\par
+  \end{minipage}\par}
+% \firmadoble: dos firmas en paralelo (actas: Secretaría y V.º B.º de la Presidencia).
+% \firmadoble{Cargo 1}{Nombre 1}{Cargo 2}{Nombre 2}
+\newcommand{\firmadoble}[4]{%
+  \par\Needspace{6\baselineskip}\vspace{10pt}%
+  \noindent\begin{minipage}[t]{0.47\linewidth}\centering
+    #1\par\vspace{\huecofirma}{\bfseries #2}\par\end{minipage}\hfill
+  \begin{minipage}[t]{0.47\linewidth}\centering
+    #3\par\vspace{\huecofirma}{\bfseries #4}\par\end{minipage}\par}
+% Secretaría (actas, justificantes): se fija en config.tex.
+\newcommand{\secretaria}{Nombre Apellidos}
+\newcommand{\cargosecretaria}{Secretaría del Consejo de Estudiantes}
+
+% ---------------------------------------------------------------- Actas: asistencia en columna
+% Como en las actas del CEUZ desde 2024: la asistencia en una columna estrecha a la
+% izquierda, agrupada por centro, y el texto del acta a la derecha.
+% \begin{paracol}{2}
+%   \begin{asistencia} \grupo{Facultad de ...} \asis{Nombre Apellidos} ... \end{asistencia}
+% \switchcolumn
+%   apertura y puntos del orden del día
+% \end{paracol}
+% \asis[Nombre del titular]{Nombre Apellidos} añade «(suplente de ...)».
+\RequirePackage{paracol}
+\columnratio{0.3}
+\setlength{\columnsep}{8mm}
+\newif\ifceuz@primergrupo
+\newenvironment{asistencia}{%
+  \raggedright\setlength{\parskip}{0pt}\fontsize{9}{11}\selectfont\ceuz@primergrupotrue
+  {\color{CEUZAzul}\bfseries ASISTENTES}\par\nopagebreak\vspace{3pt}}{\par}
+\newcommand{\grupo}[1]{\par
+  \ifceuz@primergrupo\global\ceuz@primergrupofalse\else\addvspace{6pt}\fi
+  \Needspace{2\baselineskip}{\color{CEUZAzul}\bfseries #1}\par\nopagebreak}
+\newcommand{\asis}[2][]{\hangindent=0.8em\hangafter=1
+  #2\ifblank{#1}{}{ {\color{CEUZAzul80}(suplente de #1)}}\par}
+% \punto{Título.}: «N. Título.» en negrita, numerado solo.
+\newcounter{punto}
+\globalcounter{punto}
+\newcommand{\punto}[1]{\par\addvspace{4pt}\refstepcounter{punto}%
+  \Needspace{3\baselineskip}\noindent{\bfseries\thepunto.~#1}\par\nopagebreak}
+
+% ---------------------------------------------------------------- PDF
+% Sin marcadores ni acción de apertura: AutoFirma y Acrobat rechazan los PDF con
+% /OpenAction, que hyperref añade por defecto (pdfstartview=Fit).
+\RequirePackage[bookmarks=false, pdfstartview={}, pdfpagemode=UseNone]{hyperref}
+\hypersetup{colorlinks=true, urlcolor=CEUZAzul, linkcolor=CEUZAzul, pdflang={es-ES},
+  pdfauthor={Consejo de Estudiantes de la Universidad de Zaragoza}}
+\urlstyle{same}
+% \titulopdf{Título que verá el lector de PDF}
+\newcommand{\titulopdf}[1]{\hypersetup{pdftitle={#1}}}
+
+\AtBeginDocument{\frenchspacing}
+\endinput
