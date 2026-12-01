@@ -5,7 +5,7 @@ actas, informes y acuerdos de la Comisión Permanente, certificados y documentos
 corporativa de la Universidad. Todos los ejemplos usan nombres y fechas inventados.
 
 **Empieza por la [guía de los documentos](plantillas/guia-de-uso.pdf)**, que vale también para quien no use LaTeX: tipos de documento y quién los firma, numeración, aspecto,
-qué hacer antes de firmar y publicar, y qué hacer cuando cambia la Comisión Permanente. La última sección explica las plantillas LaTeX.
+qué hacer antes de firmar y publicar, y qué hacer cuando cambia la Comisión Permanente, incluidos los puestos en otros órganos que dependen de ella. La última sección explica las plantillas LaTeX.
 
 ## Qué hay
 
